@@ -5,7 +5,7 @@ A public library of `agentskills.io` skills for the Codex of Darkness Crucible c
 ## Prerequisites
 
 1. Install and sign in to the `crucible` MCP Server in your agent client.
-2. Keep `SAS_support_kit.pdf` in the repository root as the reference source for Storytelling Adventure System (SAS) terms.
+2. Read the extracted SAS Support Kit guides in [resources/](resources/README.md) as needed (no PDF required).
 
 ## Skill Catalog
 
@@ -19,7 +19,12 @@ A public library of `agentskills.io` skills for the Codex of Darkness Crucible c
 ```text
 CrucibleSkills/
 ├── README.md
-├── SAS_support_kit.pdf
+├── resources/
+│   ├── README.md
+│   ├── sas-cast-guide.md
+│   ├── sas-glossary.md
+│   ├── sas-scene-guide.md
+│   └── sas-story-process.md
 └── skills/
     ├── create-chronicle/
     │   ├── SKILL.md
@@ -77,3 +82,60 @@ flowchart TB
   STC -.mentioned in.-> PCH
   STC -.mentioned in.-> SCN
 ```
+
+## Skill Installation
+
+Install each skill directory (`skills/create-chronicle/` and `skills/create-chapter/`) with its `references/` and `assets/` subdirectories intact. Configure and sign in to the `crucible` MCP Server in your agent harness before using either skill.
+
+### Option 1: Multi-Harness CLI (`npx skills`)
+
+Use the open `skills` CLI to install from GitHub into supported harnesses:
+
+```bash
+# Install all skills into the current project
+npx skills add ROMzombie/CrucibleSkills
+
+# Install all skills globally across projects
+npx skills add ROMzombie/CrucibleSkills -g
+
+# Install a single skill
+npx skills add ROMzombie/CrucibleSkills --skill create-chapter
+```
+
+### Option 2: Manual Installation by Harness
+
+Copy `skills/create-chronicle/` and `skills/create-chapter/` into your harness's project or global skills directory:
+
+| Harness | Project Scope | Global Scope |
+|---|---|---|
+| **Antigravity** | `.agents/skills/<skill-name>/` | `~/.gemini/config/skills/<skill-name>/` |
+| **Claude Code** | `.claude/skills/<skill-name>/` | `~/.claude/skills/<skill-name>/` |
+| **Codex (OpenAI)** | `.codex/skills/<skill-name>/` (or `.agents/skills/<skill-name>/`) | `~/.codex/skills/<skill-name>/` (or `~/.agents/skills/<skill-name>/`) |
+| **Cursor** | `.cursor/skills/<skill-name>/` | `~/.cursor/skills/<skill-name>/` |
+| **Gemini CLI** | `.gemini/skills/<skill-name>/` (or `.agents/skills/<skill-name>/`) | `~/.gemini/skills/<skill-name>/` (or `~/.agents/skills/<skill-name>/`) |
+| **GitHub Copilot (VS Code and CLI)** | `.github/skills/<skill-name>/` (also reads `.agents/skills/` and `.claude/skills/`) | `~/.copilot/skills/<skill-name>/` (or `~/.agents/skills/<skill-name>/`) |
+| **Windsurf** | `.windsurf/skills/<skill-name>/` (or `.agents/skills/<skill-name>/`) | `~/.windsurf/skills/<skill-name>/` |
+
+#### Manual Copy Examples
+
+**Bash (macOS / Linux):**
+
+```bash
+git clone https://github.com/ROMzombie/CrucibleSkills.git /tmp/CrucibleSkills
+mkdir -p .agents/skills
+cp -r /tmp/CrucibleSkills/skills/create-chronicle .agents/skills/
+cp -r /tmp/CrucibleSkills/skills/create-chapter .agents/skills/
+rm -rf /tmp/CrucibleSkills
+```
+
+**PowerShell (Windows):**
+
+```powershell
+git clone https://github.com/ROMzombie/CrucibleSkills.git $env:TEMP\CrucibleSkills
+New-Item -ItemType Directory -Force -Path .agents\skills | Out-Null
+Copy-Item -Recurse -Force $env:TEMP\CrucibleSkills\skills\create-chronicle .agents\skills\
+Copy-Item -Recurse -Force $env:TEMP\CrucibleSkills\skills\create-chapter .agents\skills\
+Remove-Item -Recurse -Force $env:TEMP\CrucibleSkills
+```
+
+> **Multi-Harness Tip:** Installing to `.agents/skills/` at your repository root lets Antigravity, Codex, Gemini CLI, GitHub Copilot, and Windsurf share one copy of the skills.
