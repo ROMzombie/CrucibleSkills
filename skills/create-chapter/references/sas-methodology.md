@@ -1,6 +1,6 @@
 # SAS Support Kit Methodology Reference
 
-This reference summarizes the Storytelling Adventure System (SAS) rules and structure from `SAS_support_kit.pdf` (pages 2 to 5), adapted for Chronicles of Darkness 2nd Edition and Crucible.
+This reference adapts the Storytelling Adventure System (SAS) rules and structure from the SAS Support Kit (pages 2 to 5) for Chronicles of Darkness 2nd Edition and Crucible. It remains self-contained for standalone skill installs. Full extracted notes and DriveThruRPG links live in the repository's `resources/` folder (`resources/README.md`).
 
 ## Core SAS Structure
 
