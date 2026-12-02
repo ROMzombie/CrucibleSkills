@@ -1,0 +1,63 @@
+---
+schemaVersion: 1
+kind: chronicle-design
+crucible:
+  chronicleId: ""
+  lastSyncedAt: ""
+  stories: []
+  # Example:
+  # - localKey: story-1
+  #   storyId: ""
+  #   title: ""
+  storytellerCharacters: []
+  # Example:
+  # - localKey: stc-1
+  #   stcId: ""
+  #   name: ""
+title: ""
+gamelines:
+  - chronicles-of-darkness
+isPublic: false
+acceptingApplications: false
+paidPerSession: false
+mood: ""
+theme: ""
+---
+
+# <Chronicle Title>
+
+## Player-Facing Description
+
+<!-- Public pitch shown to players. Keep Storyteller secrets out of this section. Max 50,000 characters. -->
+
+## Setting Details (Storyteller-Only)
+
+<!-- City or locale, active factions, power structures, and playable hooks. Max 20,000 characters. -->
+
+## Narrative Goal (Storyteller-Only)
+
+<!-- Central Chronicle tension and end-state questions. Max 20,000 characters. -->
+
+## Private Storyteller Notes (Storyteller-Only)
+
+<!-- Safety lines, house rules, chronicle-level New Elements, and hidden twists. Max 10,000 characters. -->
+
+## Planned Story Arcs (Storyteller-Only)
+
+### Story 1: <Story Title>
+- **localKey**: `story-1`
+- **order**: `0`
+- **Goals**:
+- **Notes**:
+
+## Foundational Cast (Optional)
+
+### <Character Name>
+- **localKey**: `stc-1`
+- **visibleToPlayers**: `false`
+- **pinned**: `false`
+- **type**: `null`
+- **Visual Description (Player-Visible if visibleToPlayers is true)**:
+- **Storyteller Notes and Background (Storyteller-Only)**:
+- **Die Pools**:
+  - `Skill or Action (X dice)`
