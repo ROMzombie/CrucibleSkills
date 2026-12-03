@@ -34,6 +34,14 @@ theme: ""
 
 <!-- City or locale, active factions, power structures, and playable hooks. Max 20,000 characters. -->
 
+### Key Locations
+
+- **<Location 1>**: <!-- Evocative backdrop details and playable hooks. -->
+- **<Location 2>**: <!-- Evocative backdrop details and playable hooks. -->
+- **<Location 3>**: <!-- Evocative backdrop details and playable hooks. -->
+- **<Location 4>**: <!-- Evocative backdrop details and playable hooks. -->
+- **<Location 5>**: <!-- Evocative backdrop details and playable hooks. -->
+
 ## Narrative Goal (Storyteller-Only)
 
 <!-- Central Chronicle tension and end-state questions. Max 20,000 characters. -->
@@ -44,20 +52,36 @@ theme: ""
 
 ## Planned Story Arcs (Storyteller-Only)
 
+<!-- Each arc from the Phase 2 Step 4 Story list maps to a Story subsection below and syncs via CreateStory or UpdateStory. -->
+
 ### Story 1: <Story Title>
 - **localKey**: `story-1`
 - **order**: `0`
 - **Goals**:
 - **Notes**:
 
-## Foundational Cast (Optional)
+## Foundational Cast
 
-### <Character Name>
+### Shared Location Cast (visibleToPlayers: true)
+
+#### <Location Character Name>
 - **localKey**: `stc-1`
+- **visibleToPlayers**: `true`
+- **pinned**: `false`
+- **type**: `null`
+- **Visual Description (Player-Visible if visibleToPlayers is true)**:
+- **Storyteller Notes and Background (Storyteller-Only)**: <!-- Record location tie, optional single faction allegiance, hooks, and secrets. -->
+- **Die Pools**:
+  - `Skill or Action (X dice)`
+
+### Private Narrative Cast (visibleToPlayers: false)
+
+#### <Narrative Personage Name>
+- **localKey**: `stc-6`
 - **visibleToPlayers**: `false`
 - **pinned**: `false`
 - **type**: `null`
 - **Visual Description (Player-Visible if visibleToPlayers is true)**:
-- **Storyteller Notes and Background (Storyteller-Only)**:
+- **Storyteller Notes and Background (Storyteller-Only)**: <!-- Record role in the narrative goal, faction tie, hooks, and secrets. -->
 - **Die Pools**:
   - `Skill or Action (X dice)`
