@@ -22,7 +22,7 @@ This skill guides a Storyteller from early premise to a synced Crucible Chronicl
 
 ## Phase 1: Confirm Local Workspace
 
-1. Confirm the local Design Document path with the user. Default to `<working-folder>/<chronicle-slug>/chronicle.md`.
+1. Confirm the local Design Document path with the user. Default to `~/chronicles/<chronicle-slug>/chronicle.md`.
 2. In Update Mode, read the existing local Design Document to load `crucible.chronicleId`, `crucible.storytellerCharacters`, `crucible.stories`, and current draft content.
 3. Do not call Crucible read tools during Phase 1. Rely on the local Design Document and Storyteller-provided context so third-party player-authored text is never ingested automatically.
 
