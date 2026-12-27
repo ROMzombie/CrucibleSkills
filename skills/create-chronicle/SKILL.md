@@ -3,7 +3,7 @@ name: create-chronicle
 description: Guides a Storyteller through creating a local Chronicles of Darkness Chronicle Design Document and syncing it to Crucible via MCP. Use when a user wants to brainstorm, draft, or update a Crucible Chronicle, its key locations, planned Story arcs, or foundational Storyteller Characters.
 compatibility: Requires the crucible MCP server (CreateChronicle, UpdateChronicle, UpdateChronicleStorytellerNotes, CreateStory, UpdateStory, CreateStorytellerCharacter, UpdateStorytellerCharacter).
 metadata:
-  version: "1.2.0"
+  version: "1.3.0"
   domain: chronicles-of-darkness
   service: crucible
 ---
@@ -34,7 +34,7 @@ Walk through one step at a time. If the user provides a freeform brain-dump, ext
    - Ask the user for `gamelines` (using canonical IDs from `references/crucible-chronicle.md`) and brainstorm ideas for the Chronicle premise.
    - Synthesize the brainstorm ideas into a player-facing `description` in Markdown. Keep Storyteller spoilers out of `description`.
    - Generate an evocative, catchy short `title` from `description`, unless the user requests a specific title.
-   - Default `paidPerSession`, `isPublic`, and `acceptingApplications` to `false` unless the user specifically requests otherwise. Note that `isPublic: false` forces `acceptingApplications: false`.
+   - Default `paidPerSession` and `isPublic` to `false` unless the user specifically requests otherwise. Active Listings manage applications automatically, and setting `isPublic: false` closes any open Listing.
 
 2. **Mood and Theme (Player-Visible)**:
    - Ask for `mood` (the table atmosphere, up to 200 characters).
@@ -58,14 +58,15 @@ Walk through one step at a time. If the user provides a freeform brain-dump, ext
 5. **Key Narrative Cast and Private Storyteller Notes (Storyteller-Only)**:
    - Synthesize three key narrative personages (such as faction leaders, patrons, or primary antagonists) as `StorytellerCharacter` entries using `narrativeGoal`, the setting concept, `gamelines`, `description`, `mood`, `theme`, and the active factions already established in Step 3.
    - Do not mark these three characters as shared (`visibleToPlayers: false`). Keep details lean here and expand chapter-specific NPCs later.
-   - Draft `storytellerNotes` for safety lines, house rules, chronicle-level New Elements, and hidden twists.
+   - Draft `chronicleNotes` for long-term Plan Chronicle notes (saved through `CreateChronicle` or `UpdateChronicle`).
+   - Draft `storytellerNotes` for live-session Storytelling screen notes, safety lines, house rules, chronicle-level New Elements, and hidden twists (saved through `UpdateChronicleStorytellerNotes`).
 
 ## Phase 3: Write Local Design Document and Review Gate
 
 1. Write the Design Document to the confirmed path using `assets/chronicle-template.md`.
 2. Validate every field length, enum value, and numeric bound against `references/crucible-chronicle.md`.
 3. Present a concise review summary to the user:
-   - Separate **Player-Visible** fields (`title`, `description`, `mood`, `theme`, `gamelines`, `paidPerSession`, `isPublic`, `acceptingApplications`, plus `name` and `visualDescription` for `StorytellerCharacter` entries where `visibleToPlayers: true`) from **Storyteller-Only** fields (`settingDetails`, `narrativeGoal`, `storytellerNotes`, `Story` arcs, unshared `StorytellerCharacter` entries where `visibleToPlayers: false`, and private `description` and stats for all characters).
+   - Separate **Player-Visible** fields (`title`, `description`, `mood`, `theme`, `gamelines`, `paidPerSession`, `isPublic`, plus `name` and `visualDescription` for `StorytellerCharacter` entries where `visibleToPlayers: true`) from **Storyteller-Only** fields (`settingDetails`, `narrativeGoal`, `chronicleNotes`, `storytellerNotes`, `Story` arcs, unshared `StorytellerCharacter` entries where `visibleToPlayers: false`, and private `description` and stats for all characters).
    - List the exact MCP mutations you plan to execute.
 4. Warn the user that the Crucible MCP Server exposes no delete tools. In Update Mode, if the user removed a local `Story` or `StorytellerCharacter` that already has a Crucible ID, tell them to delete that record in the Crucible web UI.
 5. Stop and wait for explicit user approval before calling any MCP mutation.
@@ -75,12 +76,12 @@ Walk through one step at a time. If the user provides a freeform brain-dump, ext
 Execute MCP mutations in this exact order:
 
 1. **Chronicle**:
-   - In Create Mode, call `CreateChronicle` (`title`, `description`, `gamelines`, `paidPerSession`, `mood`, `theme`, `narrativeGoal`, `settingDetails`). Store the returned `id` as `crucible.chronicleId`.
+   - In Create Mode, call `CreateChronicle` (`title`, `description`, `gamelines`, `paidPerSession`, `groupBeats`, `mood`, `theme`, `narrativeGoal`, `chronicleNotes`, `settingDetails`). Store the returned `id` as `crucible.chronicleId`.
    - In Update Mode, call `UpdateChronicle` with `id` and all changed fields.
-2. **Private Storyteller Notes**:
+2. **Private Live-Session Storyteller Notes**:
    - If `storytellerNotes` is non-empty or changed in Update Mode, call `UpdateChronicleStorytellerNotes` with `id` and `storytellerNotes`.
-3. **Sharing Flags (Create Mode)**:
-   - If `isPublic` or `acceptingApplications` is `true` in Create Mode, call `UpdateChronicle` because `CreateChronicle` does not accept sharing flags.
+3. **Visibility Flag (Create Mode)**:
+   - If `isPublic` is `true` in Create Mode, call `UpdateChronicle` because `CreateChronicle` does not accept `isPublic`.
 4. **Foundational Storyteller Characters**:
    - Create or update all `StorytellerCharacter` records — both the five shared location characters (`visibleToPlayers: true`) and the three unshared narrative personages (`visibleToPlayers: false`) — before `Story` records so Crucible mention normalization resolves `@` mentions cleanly.
    - Call `CreateStorytellerCharacter` for entries without an ID, or `UpdateStorytellerCharacter` for entries with an existing `stcId`.

@@ -3,7 +3,7 @@ name: create-chapter
 description: Guides a Storyteller through crafting a Planned Chapter, its SAS Scenes, and its Storyteller Characters using the Storytelling Adventure System (SAS) process, then syncs them to Crucible via MCP. Use when designing, writing, or updating a Crucible Planned Chapter.
 compatibility: Requires the crucible MCP server (CreateStory, CreatePlannedChapter, UpdatePlannedChapter, CreateScene, UpdateScene, CreateStorytellerCharacter, UpdateStorytellerCharacter).
 metadata:
-  version: "1.1.0"
+  version: "1.2.0"
   domain: chronicles-of-darkness
   methodology: sas
   service: crucible
