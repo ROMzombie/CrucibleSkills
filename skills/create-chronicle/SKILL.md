@@ -3,7 +3,7 @@ name: create-chronicle
 description: Guides a Storyteller through creating a local Chronicles of Darkness Chronicle Design Document and syncing it to Crucible via MCP. Use when a user wants to brainstorm, draft, or update a Crucible Chronicle, its key locations, planned Story arcs, or foundational Storyteller Characters.
 compatibility: Requires the crucible MCP server (CreateChronicle, UpdateChronicle, UpdateChronicleStorytellerNotes, CreateStory, UpdateStory, CreateStorytellerCharacter, UpdateStorytellerCharacter).
 metadata:
-  version: "1.3.0"
+  version: "1.3.1"
   domain: chronicles-of-darkness
   service: crucible
 ---
@@ -35,6 +35,7 @@ Walk through one step at a time. If the user provides a freeform brain-dump, ext
    - Synthesize the brainstorm ideas into a player-facing `description` in Markdown. Keep Storyteller spoilers out of `description`.
    - Generate an evocative, catchy short `title` from `description`, unless the user requests a specific title.
    - Default `paidPerSession` and `isPublic` to `false` unless the user specifically requests otherwise. Active Listings manage applications automatically, and setting `isPublic: false` closes any open Listing.
+   - Ask whether players earn Beats only through Group Beats. Set `groupBeats: true` if yes. Otherwise default `groupBeats` to `false`.
 
 2. **Mood and Theme (Player-Visible)**:
    - Ask for `mood` (the table atmosphere, up to 200 characters).

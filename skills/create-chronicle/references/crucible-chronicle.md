@@ -44,7 +44,7 @@ Pass an array of these exact strings in `gamelines`:
 - `TEMPLATE_IDS` (only when `type` is `"expanded"`): `vampire`, `mage`, `werewolf`, `promethean`, `changeling`, `hunter`, `sin-eater`, `mummy`, `beast`, `demon`, `deviant`.
 - `typeData` (quick types): `{ ratings: [{ name, value }], traits: [{ category, name, value?, wikiKey? }], details: [{ type, value }] }`. Max `100` entries per array, trait `value` integer `0..10`, text max `2,000` characters. Omitting `wikiKey` on all traits restores stored keys on update.
 - `health`: max `50` boxes. `willpower`: max `50`. `conditions`: max `50` entries (`name` max `100`, text max `2,000`).
-- `SHEET_DATA_EXCLUDED_KEYS` (stripped from `sheetData`): `name`, `template`, `beats`, `experiences`, `spentExperiences`, `visualDescription`, `personalDescription`, `characterSecrets`, `storytellerNotes`, `health`, `willpower`, `conditions`.
+- `SHEET_DATA_EXCLUDED_KEYS` (stripped from `sheetData`, so pass these as top-level arguments instead): `name`, `template`, `beats`, `experiences`, `spentExperiences`, `visualDescription`, `personalDescription`, `characterSecrets`, `storytellerNotes`, `health`, `willpower`, `conditions`.
 
 ## MCP Mutation Semantics
 
