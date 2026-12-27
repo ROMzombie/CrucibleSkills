@@ -32,7 +32,7 @@ Use this structure for each new or updated Storyteller Character in a Planned Ch
 
 ---
 
-## Variant B: Combatant or Supernatural NPC (`type: "expanded"` or `"horror"` / `"angel"` / `"ghost"` / `"spirit"` / `"goetia"`)
+## Variant B: Combatant or Supernatural NPC (`type: "expanded"` or `"horror"` / `"hobgoblin"` / `"angel"` / `"ghost"` / `"hedge-ghost"` / `"spirit"` / `"goetia"`)
 
 ### <Name, Role>
 - **localKey**: `stc-2`
@@ -62,4 +62,4 @@ Use this structure for each new or updated Storyteller Character in a Planned Ch
   - `Social Manipulation (7 dice)`
 - **Sheet Data or Type Data**:
   - For `type: "expanded"`, omit `SHEET_DATA_EXCLUDED_KEYS` from `sheetData` and pass `health`, `willpower`, and `conditions` as top-level arguments.
-  - For `horror`, `angel`, `ghost`, `spirit`, or `goetia`, populate `typeData` (`ratings`, `traits`, `details`).
+  - For `horror`, `hobgoblin`, `angel`, `ghost`, `hedge-ghost`, `spirit`, or `goetia`, populate `typeData` (`ratings`, `traits`, `details`).

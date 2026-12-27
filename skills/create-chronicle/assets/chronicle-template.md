@@ -18,8 +18,8 @@ title: ""
 gamelines:
   - chronicles-of-darkness
 isPublic: false
-acceptingApplications: false
 paidPerSession: false
+groupBeats: false
 mood: ""
 theme: ""
 ---
@@ -46,9 +46,13 @@ theme: ""
 
 <!-- Central Chronicle tension and end-state questions. Max 20,000 characters. -->
 
-## Private Storyteller Notes (Storyteller-Only)
+## Chronicle Notes (Plan Chronicle, Storyteller-Only)
 
-<!-- Safety lines, house rules, chronicle-level New Elements, and hidden twists. Max 10,000 characters. -->
+<!-- Long-term planning notes stored on Chronicle.chronicleNotes. Max 20,000 characters. -->
+
+## Live-Session Storyteller Notes (Storyteller-Only)
+
+<!-- Safety lines, house rules, chronicle-level New Elements, and hidden twists stored on Chronicle.storytellerNotes. Max 10,000 characters. -->
 
 ## Planned Story Arcs (Storyteller-Only)
 
